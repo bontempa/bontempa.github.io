@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>EverythingApp · Tesla</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="font-family:-apple-system,sans-serif;background:#0b1410;color:#e8f5ee;padding:32px;text-align:center">
+<h2>Returning to EverythingApp…</h2>
+<p id="m">If nothing happens, <a id="a" style="color:#34d399" href="#">tap here</a>.</p>
+<script>
+  var target = "everythingapp://tesla/callback" + window.location.search;
+  document.getElementById("a").href = target;
+  var p = new URLSearchParams(window.location.search);
+  if (!p.get("code")) document.getElementById("m").textContent = "Tesla sign-in did not return a code: " + (p.get("error_description") || p.get("error") || "unknown");
+  else window.location.replace(target);
+</script></body>
